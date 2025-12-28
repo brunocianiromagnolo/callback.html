@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Successful</title>
+    <style>body{font-family:sans-serif;text-align:center;padding:50px;}</style>
+</head>
+<body>
+    <h1>¡Login Exitoso!</h1>
+    <p>Copia el código de abajo (o de la URL) para tu script:</p>
+    <h2 id="codeDisplay" style="background:#f0f0f0;padding:20px;word-break:break-all;">Detectando código...</h2>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        if(code) {
+            document.getElementById('codeDisplay').innerText = code;
+        } else {
+            document.getElementById('codeDisplay').innerText = "No se encontró código en la URL.";
+        }
+    </script>
+</body>
+</html>
